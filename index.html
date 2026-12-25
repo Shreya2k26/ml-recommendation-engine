@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Recommendation Engine — Picks for you — Shreya Yadav</title><meta name="description" content="ML Recommendation Engine — Picks for you demo by Shreya Yadav, B.Tech CSE Graphic Era University.">
+<style>:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--text:#eef1ff;--muted:#a7b0d4;--accent:#7c6cff;--accent2:#00d4a6;--border:#27315c;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a2a72 0,transparent 60%),var(--bg);color:var(--text);font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{max-width:1000px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-weight:800}.logo span{color:var(--accent2)}
+main{max-width:1000px;margin:auto;padding:22px 18px 40px}h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:18px 0 10px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:680px}.badge{display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--accent2);font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:16px}textarea{min-height:130px;resize:vertical}
+button{min-height:50px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),#5a4bff);color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}button.secondary{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.chip{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card2);cursor:pointer;min-height:44px}.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.result{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}.stat b{font-size:28px;display:block;color:var(--accent2)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin-top:10px;font-size:15px}.bar{height:16px;background:var(--card2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}footer{border-top:1px solid var(--border);padding:24px 18px;text-align:center;color:var(--muted)}footer a{color:var(--accent2)}a{color:var(--accent2)}</style></head><body>
+<header><div class="nav"><div class="logo">🎯 ML Recommendation Engine <span>by Shreya</span></div><a href="https://shreya2k26.github.io/developer-portfolio/">Portfolio</a></div></header>
+<main><span class="badge">Live portfolio demo</span><h1>ML Recommendation Engine — Picks for you</h1><p class="lead">Tap the topics you like and get ranked recommendations. This demo uses content-based filtering: each item is scored by tag overlap with your interests — the same idea as the Python recommender in the repo.</p>
+<section class="card"><label>Your interests (tap to select)</label><div class="chips" id="chips"></div>
+<button id="go">Get recommendations</button><div id="out"></div></section></main>
+<footer>Built by <b>Shreya Yadav</b> — B.Tech CSE, Graphic Era University, Dehradun (Class of 2030)<br>
+<a href="https://github.com/Shreya2k26/ml-recommendation-engine">GitHub repo</a> · <a href="https://shreya2k26.github.io/developer-portfolio/">Portfolio</a> · <a href="https://www.linkedin.com/in/shreya-yadav-1b396a410/">LinkedIn</a></footer>
+<script>const items=[
+{name:'React Frontend Internship Track',tags:['react','javascript','frontend','ui']},
+{name:'MERN Full-Stack Project',tags:['react','node','mongodb','fullstack','javascript']},
+{name:'AI Chatbot with LLM APIs',tags:['ai','llm','python','chatbot']},
+{name:'Document QA with RAG',tags:['ai','rag','python','langchain']},
+{name:'DSA Practice Plan',tags:['dsa','java','problem-solving']},
+{name:'Backend APIs with Express',tags:['node','backend','api','javascript']},
+{name:'Data Analysis with Pandas',tags:['python','data','pandas']},
+{name:'Java OOP Banking Project',tags:['java','oop','backend']}];
+const tags=[...new Set(items.flatMap(i=>i.tags))];const sel=new Set(['react','ai']);
+const $=id=>document.getElementById(id);
+function chips(){$('chips').innerHTML=tags.map(t=>`<button type="button" class="chip ${sel.has(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{sel.has(c.dataset.t)?sel.delete(c.dataset.t):sel.add(c.dataset.t);chips();});}
+$('go').onclick=()=>{if(!sel.size){$('out').innerHTML='<div class="result">Select at least one interest.</div>';return;}
+const ranked=items.map(i=>({name:i.name,score:i.tags.filter(t=>sel.has(t)).length,tags:i.tags})).filter(i=>i.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+$('out').innerHTML=ranked.length?ranked.map((r,i)=>`<div class="result"><b>#${i+1} ${r.name}</b> — match ${r.score}/${sel.size}<br><span class="muted">Tags: ${r.tags.join(', ')}</span></div>`).join(''):'<div class="result">No matches. Try other interests.</div>';};
+chips();$('go').click();</script></body></html>
